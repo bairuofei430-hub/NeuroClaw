@@ -1,0 +1,18 @@
+# IMU recordings and UDP diagnostic logs
+*.csv
+*.txt
+*.png
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# Platform/editor files
+*.Zone.Identifier
+.vscode/
+.idea/
+
+# Crash dumps and temporary files
+core
+core.*
+*.log
