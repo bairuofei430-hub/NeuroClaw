@@ -1,0 +1,25 @@
+{
+  "description": "Example mapping config for converting YOLO RGB-D can centers to pickplace pick_pose/place_pose. Replace intrinsics and camera_to_base with calibrated values before real robot execution.",
+  "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 320.0,
+    "cy": 180.0
+  },
+  "camera_to_base": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "tcp_orientation_xyzw": [0.0, 0.0, 0.0, 1.0],
+  "pick_tcp_offset_base": [0.0, 0.0, 0.0],
+  "place_tcp_offset_base": [0.0, 0.0, 0.0],
+  "can_height_m": 0.135,
+  "workspace_limits_base": {
+    "x": [0.20, 0.80],
+    "y": [0.20, 0.70],
+    "z": [0.60, 1.10]
+  },
+  "allow_non_metric_depth": false
+}

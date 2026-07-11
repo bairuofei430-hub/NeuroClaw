@@ -1,0 +1,25 @@
+{
+  "description": "Debug-only mapping for offline 8-bit depth JPG outputs. Do not use this for real robot execution.",
+  "intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 320.0,
+    "cy": 180.0
+  },
+  "camera_to_base": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "tcp_orientation_xyzw": [0.0, 0.0, 0.0, 1.0],
+  "pick_tcp_offset_base": [0.0, 0.0, 0.0],
+  "place_tcp_offset_base": [0.0, 0.0, 0.0],
+  "can_height_m": 0.135,
+  "workspace_limits_base": {
+    "x": [-1.0, 1.0],
+    "y": [-1.0, 1.0],
+    "z": [0.0, 1.0]
+  },
+  "allow_non_metric_depth": true
+}
