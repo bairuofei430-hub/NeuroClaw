@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NeuroClaw Console</title>
+    <link rel="stylesheet" href="./styles.css?v=20260711-ppg2" />
+  </head>
+  <body>
+    <main class="console-shell">
+      <header class="console-top">
+        <div class="brand-block">
+          <div class="brand-mark">NC</div>
+          <div>
+            <h1>NEUROCLAW</h1>
+            <p>EEG · IMU · PPG · ROBOT GAME CONSOLE</p>
+          </div>
+        </div>
+        <nav class="stage-tabs" aria-label="NeuroClaw stages">
+          <button class="stage-tab active" data-stage="connect">CONNECT</button>
+          <button class="stage-tab" data-stage="eeg">EEG</button>
+          <button class="stage-tab" data-stage="imu">IMU</button>
+          <button class="stage-tab" data-stage="ppg">PPG BASE</button>
+          <button class="stage-tab" data-stage="game">GAME</button>
+        </nav>
+      </header>
+
+      <section class="console-grid">
+        <section class="stage-area">
+          <div class="stage-status">
+            <span id="phaseLabel">设备连接</span>
+            <strong id="phaseTimer">READY</strong>
+          </div>
+
+          <section id="connectPanel" class="stage-panel visible">
+            <div class="hero-cue">
+              <span class="section-kicker">SYSTEM CONTROL</span>
+              <h2>连接 EEG、IMU、PPG 与摄像头</h2>
+              <p>右侧实时画面保持固定；左侧按流程完成生理信号校准，再进入连续游戏界面。</p>
+            </div>
+
+            <div class="workflow-row">
+              <article class="workflow-card done">
+                <span>01</span>
+                <strong>设备连接</strong>
+                <em>READY</em>
+              </article>
+              <article class="workflow-card">
+                <span>02</span>
+                <strong>EEG 校准</strong>
+                <em>REST + TASK</em>
+              </article>
+              <article class="workflow-card">
+                <span>03</span>
+                <strong>IMU</strong>
+                <em>8 DIRECTIONS</em>
+              </article>
+              <article class="workflow-card">
+                <span>04</span>
+                <strong>PPG 基线</strong>
+                <em>REST HR</em>
+              </article>
+              <article class="workflow-card">
+                <span>05</span>
+                <strong>游戏运行</strong>
+                <em>LIVE STATE</em>
+              </article>
+            </div>
+
+            <div class="device-row">
+              <article><span class="status-dot online"></span><strong>EEG</strong><em>ONLINE</em></article>
+              <article><span class="status-dot online"></span><strong>IMU</strong><em>ONLINE</em></article>
+              <article class="ppg-device-card">
+                <span class="status-dot online"></span>
+                <strong>PPG</strong>
+                <em id="ppgDeviceStatus">WAITING</em>
+                <button class="device-connect" id="connectPpgBtn" type="button" onclick="window.connectPpgSerial?.()">CONNECT PPG</button>
+              </article>
+              <article><span class="status-dot online"></span><strong>CAMERA</strong><em>ONLINE</em></article>
+            </div>
+          </section>
+
+          <section id="eegPanel" class="stage-panel">
+            <div class="cue-strip">
+              <span class="section-kicker">EEG</span>
+              <h2>保持放松，注视屏幕。Rest 20s</h2>
+              <p>采集静息 EEG 基线。不要说话、咬牙、动头或频繁眨眼。</p>
+            </div>
+
+            <div class="eeg-layout">
+              <article class="signal-card large">
+                <div class="card-head">
+                  <span>EEG 波形示意</span>
+                  <em id="eegQuality">SIGNAL GOOD</em>
+                </div>
+                <canvas id="eegCanvas" width="1000" height="360"></canvas>
+                <div class="eeg-bingo" id="eegBingo">BINGO</div>
+              </article>
+              <aside class="decision-card">
+                <span class="section-kicker">状态判定</span>
+                <div class="eeg-task-readout">
+                  <span>当前检测</span>
+                  <strong id="eegTarget">REST</strong>
+                  <em id="eegCountdown">检测中 3.0s</em>
+                </div>
+                <div class="state-list">
+                  <div class="state-pill active" data-eeg-state="REST">REST</div>
+                  <div class="state-pill" data-eeg-state="GRASP">GRASP</div>
+                  <div class="state-pill" data-eeg-state="RELEASE">RELEASE</div>
+                </div>
+                <div class="mini-meter">
+                  <span>信号质量</span>
+                  <div><i style="width: 86%"></i></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section id="imuPanel" class="stage-panel">
+            <div class="cue-strip imu">
+              <h2 id="imuCue">请向左倾斜手腕，保持 1 秒</h2>
+              <p id="imuCountdown">检测中 2.0s</p>
+            </div>
+
+            <div class="imu-layout">
+              <div class="imu-spatial-card" aria-label="IMU eight direction calibration">
+                <div class="rotation-ring ring-top">
+                  <span data-imu-state="CCW">CCW</span>
+                  <span data-imu-state="CW">CW</span>
+                </div>
+                <div class="axis-label up" data-imu-state="UP">UP</div>
+                <div class="axis-label down" data-imu-state="DOWN">DOWN</div>
+                <div class="axis-label left active" data-imu-state="LEFT">LEFT</div>
+                <div class="axis-label right" data-imu-state="RIGHT">RIGHT</div>
+                <div class="axis-label front">FRONT</div>
+                <div class="axis-label back">BACK</div>
+                <div class="center-node">CENTER</div>
+                <div class="direction-triangle tri-up" data-imu-state="UP"></div>
+                <div class="direction-triangle tri-right" data-imu-state="RIGHT"></div>
+                <div class="direction-triangle tri-down" data-imu-state="DOWN"></div>
+                <div class="direction-triangle tri-left active" data-imu-state="LEFT"></div>
+                <div class="depth-axis front-axis"></div>
+                <div class="depth-axis back-axis"></div>
+                <div class="rotation-arc arc-cw" data-imu-state="CW"></div>
+                <div class="rotation-arc arc-ccw" data-imu-state="CCW"></div>
+                <div class="imu-bingo" id="imuBingo">BINGO</div>
+              </div>
+              <article class="signal-card">
+                <div class="card-head">
+                  <span>TRAJECTORY</span>
+                  <em id="imuDetected">LEFT DETECTED</em>
+                </div>
+                <canvas id="imuCanvas" width="1000" height="320"></canvas>
+              </article>
+            </div>
+          </section>
+
+          <section id="ppgPanel" class="stage-panel">
+            <div class="cue-strip ppg">
+              <span class="section-kicker">PPG BASELINE</span>
+              <h2>保持静息，采集心率基线 10s</h2>
+              <p id="ppgCountdown">基线采集中 10.0s；10 秒后锁定 Rest HR，Current 保持实时变化。</p>
+            </div>
+
+            <div class="ppg-layout">
+              <article class="heart-card">
+                <span>HEART RATE</span>
+                <div class="heart-icon" id="heartIcon"></div>
+                <strong id="heartRate">76 BPM</strong>
+              </article>
+              <article class="ppg-card">
+                <span class="section-kicker">PPG STATUS</span>
+                <dl>
+                  <div><dt>Rest HR</dt><dd id="restHr">--</dd></div>
+                  <div><dt>Current</dt><dd id="currentHr">82</dd></div>
+                </dl>
+              </article>
+              <article class="signal-card">
+                <div class="card-head">
+                  <span>PPG TREND</span>
+                  <em>PR</em>
+                </div>
+                <canvas id="ppgCanvas" width="1000" height="320"></canvas>
+              </article>
+            </div>
+          </section>
+
+          <section id="gamePanel" class="stage-panel">
+            <div class="game-layout">
+              <article class="game-title-card">
+                <span class="section-kicker">GAME STATUS</span>
+                <h2>NeuroClaw Rescue</h2>
+                <div class="game-timer" id="gameTimer">00:30</div>
+                <div class="score-line"><span>Score</span><strong id="scoreValue">086</strong></div>
+              </article>
+              <div class="live-state-grid">
+                <article>
+                  <span>EEG</span>
+                  <strong id="gameEeg">GRASP</strong>
+                  <em>抓取意图确认</em>
+                </article>
+                <article>
+                  <span>IMU</span>
+                  <strong id="gameImu">LEFT</strong>
+                  <em>机械臂向左移动</em>
+                </article>
+                <article class="danger">
+                  <span>PPG</span>
+                  <strong id="gamePpg">EXCITED</strong>
+                  <em>心率超过静息 × 1.3</em>
+                </article>
+              </div>
+              <article class="event-card">
+                <span class="section-kicker">EVENT LOG</span>
+                <ul id="eventLog"></ul>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <aside class="camera-rail">
+          <section class="camera-card global">
+            <div class="camera-head">
+              <span>全局机器人画面</span>
+              <em>GLOBAL VIEW</em>
+            </div>
+            <div class="robot-stage">
+              <div class="grid-floor"></div>
+              <div class="robot-base"></div>
+              <div class="robot-arm arm-a"></div>
+              <div class="robot-arm arm-b"></div>
+              <div class="robot-claw"></div>
+              <div class="cube red"></div>
+              <div class="cube blue"></div>
+              <div class="target">TARGET</div>
+            </div>
+          </section>
+
+          <section class="camera-card wrist">
+            <div class="camera-head">
+              <span>机载摄像头</span>
+              <em>WRIST CAM</em>
+            </div>
+            <div class="wrist-stage">
+              <div class="scan-line"></div>
+              <div class="crosshair"></div>
+              <div class="locked-object"></div>
+              <span>LOCK RED BLOCK</span>
+            </div>
+          </section>
+
+          <div class="bottom-controls">
+            <button id="prevBtn" title="上一阶段">←</button>
+            <button id="runBtn">RUN STAGE</button>
+            <button id="nextBtn" title="下一阶段">→</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js?v=20260711-ppg7"></script>
+  </body>
+</html>

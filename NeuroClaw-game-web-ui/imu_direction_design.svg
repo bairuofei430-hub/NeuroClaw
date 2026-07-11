@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <pattern id="dots" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#fff0bd"/>
+      <circle cx="28" cy="28" r="5" fill="#e8b017"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feOffset dx="8" dy="8" result="off"/>
+      <feFlood flood-color="#000" result="flood"/>
+      <feComposite in="flood" in2="off" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.16 0 0 0 0 0.64 0 0 0 0 1 0 0 0 0.7 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowBlue" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1e90ff"/>
+    </marker>
+    <marker id="arrowYellow" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#ffd33d"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#ff4b31"/>
+    </marker>
+    <linearGradient id="panelGrad" x1="0" x2="1">
+      <stop offset="0" stop-color="#101318"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="900" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1400" height="14" fill="#ef302a"/>
+  <rect x="0" y="878" width="1400" height="22" fill="#1589ff"/>
+
+  <g transform="translate(54,32)">
+    <rect x="0" y="0" width="168" height="58" fill="#1689e8" stroke="#050505" stroke-width="4" filter="url(#shadow)"/>
+    <text x="84" y="38" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#07090d">NEUROCLAW</text>
+  </g>
+
+  <text x="56" y="138" font-family="Arial, Microsoft YaHei" font-size="42" font-weight="900" fill="#101318">IMU 八方向校准：立体十字 + 外围旋转环</text>
+  <text x="56" y="180" font-family="Arial, Microsoft YaHei" font-size="22" font-weight="700" fill="#26313a">中间用三维坐标轴表达上/下/左/右/前/后；顺时针与逆时针放在外围圆环，避免和空间方向混淆。</text>
+
+  <g transform="translate(95,230)" filter="url(#shadow)">
+    <rect x="0" y="0" width="1210" height="585" fill="url(#panelGrad)" stroke="#050505" stroke-width="5"/>
+    <rect x="30" y="30" width="218" height="50" fill="#ffd33d" stroke="#050505" stroke-width="4"/>
+    <text x="139" y="63" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="23" font-weight="900" fill="#08090c">IMU CALIBRATION</text>
+    <text x="1130" y="64" text-anchor="end" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#45e7ff">LEFT DETECTED</text>
+
+    <g transform="translate(610,310)">
+      <ellipse cx="0" cy="0" rx="390" ry="250" fill="#080b10" stroke="#050505" stroke-width="5"/>
+      <ellipse cx="0" cy="0" rx="318" ry="198" fill="none" stroke="#22313e" stroke-width="4"/>
+      <ellipse cx="0" cy="0" rx="226" ry="142" fill="none" stroke="#1a2632" stroke-width="3"/>
+      <line x1="-390" y1="0" x2="390" y2="0" stroke="#1a2632" stroke-width="3"/>
+      <line x1="0" y1="-250" x2="0" y2="250" stroke="#1a2632" stroke-width="3"/>
+
+      <path d="M0 0 L-295 0" stroke="#1e90ff" stroke-width="16" marker-end="url(#arrowBlue)" filter="url(#softGlow)"/>
+      <path d="M0 0 L295 0" stroke="#27313d" stroke-width="12" marker-end="url(#arrowBlue)" opacity="0.75"/>
+      <path d="M0 0 L0 -195" stroke="#27313d" stroke-width="12" marker-end="url(#arrowBlue)" opacity="0.75"/>
+      <path d="M0 0 L0 195" stroke="#27313d" stroke-width="12" marker-end="url(#arrowBlue)" opacity="0.75"/>
+      <path d="M0 0 L178 -118" stroke="#ffd33d" stroke-width="12" marker-end="url(#arrowYellow)"/>
+      <path d="M0 0 L-178 118" stroke="#ffd33d" stroke-width="12" marker-end="url(#arrowYellow)" opacity="0.78"/>
+
+      <circle cx="0" cy="0" r="64" fill="#ffd33d" stroke="#050505" stroke-width="5"/>
+      <text x="0" y="10" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#08090c">CENTER</text>
+
+      <g filter="url(#softGlow)">
+        <path d="M-104 0 L-74 -24 L-74 24 Z" fill="#1e90ff" stroke="#050505" stroke-width="4"/>
+        <path d="M104 0 L74 -24 L74 24 Z" fill="#27313d" stroke="#050505" stroke-width="4"/>
+        <path d="M0 -104 L-24 -74 L24 -74 Z" fill="#27313d" stroke="#050505" stroke-width="4"/>
+        <path d="M0 104 L-24 74 L24 74 Z" fill="#27313d" stroke="#050505" stroke-width="4"/>
+        <path d="M74 -74 L42 -66 L66 -42 Z" fill="#27313d" stroke="#050505" stroke-width="4"/>
+        <path d="M-74 74 L-42 66 L-66 42 Z" fill="#27313d" stroke="#050505" stroke-width="4"/>
+      </g>
+
+      <rect x="-440" y="-32" width="118" height="64" fill="#1e90ff" stroke="#050505" stroke-width="4"/>
+      <text x="-381" y="9" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="26" font-weight="900" fill="#fff7d6">LEFT</text>
+      <rect x="322" y="-32" width="118" height="64" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="381" y="9" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="26" font-weight="900" fill="#fff7d6">RIGHT</text>
+
+      <rect x="-59" y="-292" width="118" height="64" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="0" y="-251" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="26" font-weight="900" fill="#fff7d6">UP</text>
+      <rect x="-59" y="228" width="118" height="64" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="0" y="269" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="26" font-weight="900" fill="#fff7d6">DOWN</text>
+
+      <rect x="206" y="-178" width="126" height="60" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="269" y="-140" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="25" font-weight="900" fill="#fff7d6">FRONT</text>
+      <rect x="-332" y="118" width="126" height="60" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="-269" y="156" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="25" font-weight="900" fill="#fff7d6">BACK</text>
+
+      <path d="M-262 -176 C-164 -316 124 -342 258 -178" fill="none" stroke="#ff4b31" stroke-width="13" marker-end="url(#arrowRed)"/>
+      <path d="M262 176 C164 316 -124 342 -258 178" fill="none" stroke="#1e90ff" stroke-width="13" marker-end="url(#arrowBlue)"/>
+      <rect x="-386" y="-214" width="118" height="58" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="-327" y="-177" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#fff7d6">CCW</text>
+      <rect x="268" y="156" width="118" height="58" fill="#252b35" stroke="#050505" stroke-width="4"/>
+      <text x="327" y="193" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#fff7d6">CW</text>
+    </g>
+
+    <g transform="translate(42,482)">
+      <rect width="360" height="62" fill="#0f151c" stroke="#050505" stroke-width="4"/>
+      <text x="22" y="39" font-family="Arial, Microsoft YaHei" font-size="22" font-weight="900" fill="#fff7d6">当前提示：</text>
+      <text x="142" y="39" font-family="Arial, Microsoft YaHei" font-size="24" font-weight="900" fill="#1e90ff">向左移动 / 倾斜</text>
+    </g>
+
+    <g transform="translate(810,482)">
+      <rect width="350" height="62" fill="#ffd33d" stroke="#050505" stroke-width="4"/>
+      <text x="175" y="40" text-anchor="middle" font-family="Arial, Microsoft YaHei" font-size="26" font-weight="900" fill="#08090c">BINGO</text>
+    </g>
+  </g>
+</svg>

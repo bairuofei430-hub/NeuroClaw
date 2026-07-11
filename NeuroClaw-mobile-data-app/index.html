@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroClaw Mobile Data App</title>
+    <style>
+      :root {
+        --cream: #fff1bd;
+        --ink: #05080d;
+        --panel: #10151d;
+        --panel2: #1f2630;
+        --yellow: #ffd83d;
+        --red: #ff3b2f;
+        --blue: #1f8eea;
+        --cyan: #45e7ff;
+        --green: #63e853;
+        --white: #fff8dc;
+        --muted: #aab3bc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 22px 22px, rgba(231, 183, 43, 0.9) 0 3px, transparent 3.5px) 0 0 / 34px 34px,
+          #e8eef0;
+        font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+        color: var(--ink);
+      }
+
+      .phone {
+        width: min(430px, calc(100vw - 22px));
+        aspect-ratio: 430 / 932;
+        max-height: calc(100vh - 22px);
+        border: 7px solid var(--ink);
+        border-radius: 42px;
+        background: var(--cream);
+        box-shadow: 14px 14px 0 rgba(5, 8, 13, 0.95);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        width: 118px;
+        height: 30px;
+        transform: translateX(-50%);
+        border-radius: 18px;
+        background: var(--ink);
+        z-index: 5;
+      }
+
+      .screen {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        background:
+          linear-gradient(var(--red), var(--red)) top / 100% 8px no-repeat,
+          linear-gradient(var(--blue), var(--blue)) bottom / 100% 8px no-repeat,
+          radial-gradient(circle at 18px 18px, rgba(231, 183, 43, 0.9) 0 3px, transparent 3.4px) 0 0 / 34px 34px,
+          var(--cream);
+      }
+
+      .status {
+        height: 52px;
+        padding: 17px 22px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .chrome {
+        margin: 0 18px;
+        height: 74px;
+        border: 4px solid var(--ink);
+        background: var(--cream);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px;
+        border: 4px solid var(--ink);
+        display: grid;
+        place-items: center;
+        background: var(--yellow);
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 19px;
+        line-height: 1;
+      }
+
+      .brand p {
+        margin: 4px 0 0;
+        color: var(--cyan);
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .content {
+        padding: 18px 18px 22px;
+        overflow: hidden;
+      }
+
+      .segment {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .seg {
+        height: 40px;
+        border: 4px solid var(--ink);
+        background: var(--panel);
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 900;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .seg.active {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+
+      .page-title {
+        margin: 14px 0 12px;
+        font-size: 25px;
+        line-height: 1.1;
+        font-weight: 900;
+      }
+
+      .subtitle {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 1.45;
+        font-weight: 900;
+      }
+
+      .task-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .task {
+        min-height: 102px;
+        border: 4px solid var(--ink);
+        background: var(--panel);
+        color: var(--white);
+        box-shadow: 6px 6px 0 var(--ink);
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+      }
+
+      .task.primary {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+
+      .task-icon {
+        width: 54px;
+        height: 54px;
+        border: 4px solid var(--ink);
+        background: var(--blue);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .task.primary .task-icon {
+        background: var(--red);
+      }
+
+      .task h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .task p {
+        margin: 5px 0 0;
+        font-size: 12px;
+        font-weight: 900;
+        line-height: 1.35;
+      }
+
+      .task-meta {
+        margin-top: 9px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .pill {
+        border: 3px solid var(--ink);
+        background: var(--white);
+        color: var(--ink);
+        padding: 3px 7px;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .bottom-action {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 25px;
+        height: 50px;
+        border: 4px solid var(--ink);
+        background: var(--yellow);
+        box-shadow: 5px 5px 0 var(--ink);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .capture-page {
+        display: none;
+      }
+
+      .phone.show-capture .task-page {
+        display: none;
+      }
+
+      .phone.show-capture .capture-page {
+        display: block;
+      }
+
+      .capture-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .capture-head .page-title {
+        margin-bottom: 8px;
+      }
+
+      .live-badge {
+        border: 4px solid var(--ink);
+        background: var(--red);
+        color: var(--white);
+        padding: 7px 10px;
+        font-weight: 900;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .home-scene {
+        height: 355px;
+        border: 4px solid var(--ink);
+        background:
+          linear-gradient(#88c8ff 0 44%, #f6dfb8 44% 100%);
+        box-shadow: 6px 6px 0 var(--ink);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .window {
+        position: absolute;
+        right: 24px;
+        top: 28px;
+        width: 88px;
+        height: 70px;
+        border: 4px solid var(--ink);
+        background:
+          linear-gradient(90deg, transparent 48%, var(--ink) 48% 54%, transparent 54%),
+          linear-gradient(0deg, transparent 48%, var(--ink) 48% 54%, transparent 54%),
+          #bfeeff;
+      }
+
+      .cabinet {
+        position: absolute;
+        right: 28px;
+        bottom: 92px;
+        width: 104px;
+        height: 118px;
+        border: 5px solid var(--ink);
+        background: #bd8348;
+      }
+
+      .cabinet::before {
+        content: "";
+        position: absolute;
+        left: 48%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--ink);
+      }
+
+      .table {
+        position: absolute;
+        left: 28px;
+        right: 128px;
+        bottom: 80px;
+        height: 78px;
+        border: 5px solid var(--ink);
+        background: #c9904a;
+      }
+
+      .cloth {
+        position: absolute;
+        left: 186px;
+        bottom: 140px;
+        width: 70px;
+        height: 40px;
+        border: 4px solid var(--ink);
+        background: var(--yellow);
+        transform: rotate(-10deg);
+        animation: clothWipe 2.2s ease-in-out infinite;
+      }
+
+      .person {
+        position: absolute;
+        left: 142px;
+        top: 80px;
+        width: 118px;
+        height: 220px;
+      }
+
+      .head,
+      .torso,
+      .arm,
+      .leg,
+      .marker,
+      .band {
+        position: absolute;
+        border: 4px solid var(--ink);
+      }
+
+      .head {
+        left: 34px;
+        top: 0;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #ffd6b0;
+      }
+
+      .torso {
+        left: 26px;
+        top: 54px;
+        width: 68px;
+        height: 92px;
+        background: var(--blue);
+      }
+
+      .arm {
+        top: 82px;
+        width: 76px;
+        height: 18px;
+        background: #ffd6b0;
+      }
+
+      .arm.left {
+        left: -26px;
+        transform: rotate(22deg);
+        transform-origin: right center;
+        animation: wipeLeft 2.2s ease-in-out infinite;
+      }
+
+      .arm.right {
+        right: -42px;
+        transform: rotate(-20deg);
+        transform-origin: left center;
+        animation: wipeRight 2.2s ease-in-out infinite;
+      }
+
+      .leg {
+        top: 144px;
+        width: 24px;
+        height: 70px;
+        background: var(--panel2);
+      }
+
+      .leg.l1 {
+        left: 36px;
+      }
+
+      .leg.l2 {
+        left: 66px;
+      }
+
+      .marker {
+        width: 20px;
+        height: 20px;
+        background: var(--white);
+      }
+
+      .marker.m1 {
+        left: 48px;
+        top: 12px;
+      }
+
+      .marker.m2 {
+        right: -48px;
+        top: 76px;
+      }
+
+      .marker.m3 {
+        left: -28px;
+        top: 84px;
+      }
+
+      .band {
+        top: 92px;
+        left: -12px;
+        width: 25px;
+        height: 22px;
+        background: var(--red);
+      }
+
+      .scene-label {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        border: 4px solid var(--ink);
+        background: var(--yellow);
+        padding: 6px 10px;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .trajectory {
+        height: 238px;
+        border: 4px solid var(--ink);
+        background:
+          linear-gradient(90deg, rgba(69, 231, 255, 0.22) 1px, transparent 1px) 0 0 / 32px 32px,
+          linear-gradient(0deg, rgba(69, 231, 255, 0.22) 1px, transparent 1px) 0 0 / 32px 32px,
+          var(--panel2);
+        box-shadow: 6px 6px 0 var(--ink);
+        position: relative;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      .trajectory-title {
+        position: absolute;
+        left: 10px;
+        top: 8px;
+        color: var(--cyan);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .path {
+        position: absolute;
+        left: 74px;
+        top: 70px;
+        width: 168px;
+        height: 96px;
+        border: 5px solid var(--blue);
+        transform: none;
+        background: rgba(31, 142, 234, 0.08);
+      }
+
+      .path.red {
+        left: 216px;
+        top: 102px;
+        width: 98px;
+        height: 60px;
+        border-color: var(--red);
+        transform: rotate(-8deg);
+        background: rgba(255, 59, 47, 0.1);
+      }
+
+      .dot {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 3px solid var(--ink);
+        background: var(--green);
+        border-radius: 50%;
+      }
+
+      .d1 {
+        left: 142px;
+        top: 108px;
+      }
+
+      .d2 {
+        left: 254px;
+        top: 128px;
+        background: var(--yellow);
+      }
+
+      .d3 {
+        left: 302px;
+        top: 96px;
+        background: var(--red);
+      }
+
+      .cursor {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border: 4px solid var(--ink);
+        background: var(--cyan);
+        transform: rotate(45deg);
+        box-shadow: 0 0 0 5px rgba(69, 231, 255, 0.25);
+      }
+
+      .cursor.c1 {
+        left: 150px;
+        top: 116px;
+        animation: cursorLeft 2.2s ease-in-out infinite;
+      }
+
+      .cursor.c2 {
+        left: 262px;
+        top: 136px;
+        background: var(--red);
+        box-shadow: 0 0 0 5px rgba(255, 59, 47, 0.22);
+        animation: cursorRight 2.2s ease-in-out infinite;
+      }
+
+      @keyframes wipeLeft {
+        0%,
+        100% {
+          transform: rotate(24deg) translateX(0);
+        }
+        50% {
+          transform: rotate(8deg) translateX(18px);
+        }
+      }
+
+      @keyframes wipeRight {
+        0%,
+        100% {
+          transform: rotate(-22deg) translateX(0);
+        }
+        50% {
+          transform: rotate(-7deg) translateX(-24px);
+        }
+      }
+
+      @keyframes clothWipe {
+        0%,
+        100% {
+          transform: translateX(0) rotate(-10deg);
+        }
+        50% {
+          transform: translateX(48px) rotate(4deg);
+        }
+      }
+
+      @keyframes cursorLeft {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(45deg);
+        }
+        25% {
+          transform: translate(38px, -16px) rotate(45deg);
+        }
+        50% {
+          transform: translate(82px, 16px) rotate(45deg);
+        }
+        75% {
+          transform: translate(34px, 36px) rotate(45deg);
+        }
+      }
+
+      @keyframes cursorRight {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(45deg);
+        }
+        25% {
+          transform: translate(-34px, 18px) rotate(45deg);
+        }
+        50% {
+          transform: translate(-72px, -10px) rotate(45deg);
+        }
+        75% {
+          transform: translate(-18px, -34px) rotate(45deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="status">
+          <span>9:41</span>
+          <span>DATA LIVE · 92%</span>
+        </div>
+        <header class="chrome">
+          <div class="logo">NC</div>
+          <div class="brand">
+            <h1>NEUROCLAW DATA</h1>
+            <p>HOUSEWORK DATA APP</p>
+          </div>
+        </header>
+
+        <main class="content">
+          <div class="segment">
+            <button class="seg active" id="showTasks">任务看板</button>
+            <button class="seg" id="showCapture">真实采集</button>
+          </div>
+
+          <section class="task-page">
+            <h2 class="page-title">今日采集任务</h2>
+            <p class="subtitle">选择一个真实家务任务，按照提示完成动作演示。系统会记录轨迹、意图标签和场景状态。</p>
+
+            <div class="task-list">
+              <article class="task primary">
+                <div class="task-icon">01</div>
+                <div>
+                  <h2>擦桌子</h2>
+                  <p>采集双手擦拭轨迹、力度节奏和物体边界。</p>
+                  <div class="task-meta">
+                    <span class="pill">推荐</span>
+                    <span class="pill">¥18.6</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="task">
+                <div class="task-icon">02</div>
+                <div>
+                  <h2>扫地</h2>
+                  <p>采集地面覆盖路径和重复清扫区域。</p>
+                  <div class="task-meta">
+                    <span class="pill">8 分钟</span>
+                    <span class="pill">路径类</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="task">
+                <div class="task-icon">03</div>
+                <div>
+                  <h2>整理物品</h2>
+                  <p>采集拿取、分类、放置的连续操作。</p>
+                  <div class="task-meta">
+                    <span class="pill">12 分钟</span>
+                    <span class="pill">抓取类</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="task">
+                <div class="task-icon">04</div>
+                <div>
+                  <h2>开关柜门</h2>
+                  <p>采集手腕旋转、拉门角度和安全距离。</p>
+                  <div class="task-meta">
+                    <span class="pill">6 分钟</span>
+                    <span class="pill">交互类</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <button class="bottom-action" id="startCapture">开始采集</button>
+          </section>
+
+          <section class="capture-page">
+            <div class="capture-head">
+              <div>
+                <h2 class="page-title">擦桌子采集中</h2>
+              </div>
+              <div class="live-badge">REC</div>
+            </div>
+
+            <div class="home-scene">
+              <div class="scene-label">真实家庭画面</div>
+              <div class="window"></div>
+              <div class="cabinet"></div>
+              <div class="table"></div>
+              <div class="cloth"></div>
+              <div class="person">
+                <div class="head"></div>
+                <div class="torso"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg l1"></div>
+                <div class="leg l2"></div>
+                <div class="marker m1"></div>
+                <div class="marker m2"></div>
+                <div class="marker m3"></div>
+                <div class="band"></div>
+              </div>
+            </div>
+
+            <div class="trajectory">
+              <div class="trajectory-title">实时轨迹小窗 · 光标位置</div>
+              <div class="path"></div>
+              <div class="path red"></div>
+              <div class="cursor c1"></div>
+              <div class="cursor c2"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const phone = document.getElementById("phone");
+      const showTasks = document.getElementById("showTasks");
+      const showCapture = document.getElementById("showCapture");
+      const startCapture = document.getElementById("startCapture");
+
+      function setPage(capture) {
+        phone.classList.toggle("show-capture", capture);
+        showTasks.classList.toggle("active", !capture);
+        showCapture.classList.toggle("active", capture);
+      }
+
+      showTasks.addEventListener("click", () => setPage(false));
+      showCapture.addEventListener("click", () => setPage(true));
+      startCapture.addEventListener("click", () => setPage(true));
+    </script>
+  </body>
+</html>
