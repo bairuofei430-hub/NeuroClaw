@@ -1,0 +1,124 @@
+{
+  "detections": [
+    {
+      "target_num": 1,
+      "label": "redbull_can",
+      "confidence": 0.986686,
+      "bbox": [
+        349,
+        182,
+        399,
+        248
+      ],
+      "center_pixel": [
+        374,
+        215
+      ],
+      "grasp_pose": [
+        0.427848,
+        0.300715,
+        0.79863,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "target_num": 2,
+      "label": "redbull_can",
+      "confidence": 0.978246,
+      "bbox": [
+        346,
+        115,
+        395,
+        179
+      ],
+      "center_pixel": [
+        370,
+        147
+      ],
+      "grasp_pose": [
+        0.42832,
+        0.300579,
+        0.888682,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "target_num": 3,
+      "label": "redbull_can",
+      "confidence": 0.96816,
+      "bbox": [
+        345,
+        48,
+        394,
+        113
+      ],
+      "center_pixel": [
+        369,
+        80
+      ],
+      "grasp_pose": [
+        0.420113,
+        0.297755,
+        0.975491,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "target_num": 4,
+      "label": "redbull_can",
+      "confidence": 0.893978,
+      "bbox": [
+        241,
+        183,
+        290,
+        246
+      ],
+      "center_pixel": [
+        265,
+        214
+      ],
+      "grasp_pose": [
+        0.42099,
+        0.443474,
+        0.808413,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "best_target": {
+    "target_num": 1,
+    "label": "redbull_can",
+    "confidence": 0.986686,
+    "bbox": [
+      349,
+      182,
+      399,
+      248
+    ],
+    "center_pixel": [
+      374,
+      215
+    ],
+    "grasp_pose": [
+      0.427848,
+      0.300715,
+      0.79863,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
